@@ -47,9 +47,10 @@ def _content_text(content: Any) -> str:
 
 async def analyze_image(data: bytes, mime: str, question: str, lang: str = "en") -> str:
     """Ask a vision model about a screenshot. Never logs image content."""
-    if not settings.openai_api_key:
+    if not settings.llm_api_key:
         raise VisionUnavailable(
-            "Screen vision needs OPENAI_API_KEY. Add it to backend/.env and restart the backend."
+            "Screen vision needs GEMINI_API_KEY or OPENAI_API_KEY. "
+            "Add it to backend/.env and restart the backend."
         )
     if not data:
         raise VisionError("The screenshot was empty. Please try again.")
@@ -86,7 +87,7 @@ async def analyze_image(data: bytes, mime: str, question: str, lang: str = "en")
         "max_tokens": 700,
     }
     headers = {
-        "Authorization": f"Bearer {settings.openai_api_key}",
+        "Authorization": f"Bearer {settings.llm_api_key}",
         "Content-Type": "application/json",
     }
 

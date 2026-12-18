@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import logging
 from contextlib import asynccontextmanager
 from typing import Literal
@@ -117,6 +118,7 @@ async def status() -> dict:
         "demo_mode": not settings.llm_configured,
         "llm": {
             "configured": settings.llm_configured,
+            "provider": settings.llm_provider,
             "model": settings.openai_model if settings.llm_configured else None,
         },
         "search": {
@@ -124,14 +126,20 @@ async def status() -> dict:
             "keyless": settings.search_provider in {"bing", "duckduckgo"},
         },
         "voice": {
-            "stt": "whisper" if settings.openai_api_key else "browser",
+            "stt": "gemini" if settings.llm_provider == "gemini" else (
+                "whisper" if settings.openai_api_key else "browser"
+            ),
             "tts": "browser",
-            "whisper_ready": bool(settings.openai_api_key),
-            "transcribe_model": settings.transcribe_model,
+            "whisper_ready": bool(settings.llm_api_key),
+            "transcribe_model": (
+                settings.openai_model
+                if settings.llm_provider == "gemini"
+                else settings.transcribe_model
+            ),
         },
         "vision": {
-            "configured": bool(settings.openai_api_key),
-            "model": settings.vision_model if settings.openai_api_key else None,
+            "configured": bool(settings.llm_api_key),
+            "model": settings.vision_model if settings.llm_api_key else None,
         },
         "computer_control": {
             "enabled": settings.computer_control_enabled,
@@ -255,10 +263,10 @@ async def transcribe(
     The browser's SpeechRecognition API remains the keyless default. This
     endpoint enables true code-switched input when an OpenAI key is configured.
     """
-    if not settings.openai_api_key:
+    if not settings.llm_api_key:
         raise HTTPException(
             status_code=503,
-            detail="Whisper transcription needs OPENAI_API_KEY. Add it to backend/.env and restart.",
+            detail="Transcription needs GEMINI_API_KEY or OPENAI_API_KEY.",
         )
 
     data = await file.read()
@@ -271,13 +279,60 @@ async def transcribe(
     ):
         raise HTTPException(status_code=415, detail="Please send an audio recording")
 
+    if settings.llm_provider == "gemini":
+        language_instruction = " Transcribe in the language spoken."
+        if lang in {"en", "ta"}:
+            language_name = "English" if lang == "en" else "Tamil"
+            language_instruction = f" Transcribe in {language_name}."
+        prompt = env("VEGA_TRANSCRIBE_PROMPT")
+        instruction = (
+            "Transcribe the attached audio exactly. "
+            f"{language_instruction}"
+            " Preserve mixed English/Tamil words and return only the transcript."
+            + (f" {prompt}" if prompt else "")
+        )
+        payload = {
+            "contents": [
+                {
+                    "parts": [
+                        {"text": instruction},
+                        {
+                            "inline_data": {
+                                "mime_type": file.content_type or "audio/webm",
+                                "data": base64.b64encode(data).decode("ascii"),
+                            }
+                        },
+                    ]
+                }
+            ]
+        }
+        model = settings.openai_model
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent"
+        )
+        try:
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(
+                    url,
+                    params={"key": settings.gemini_api_key},
+                    json=payload,
+                )
+                response.raise_for_status()
+                result = response.json()
+            parts = result["candidates"][0]["content"]["parts"]
+            text = "".join(str(part.get("text") or "") for part in parts).strip()
+        except (httpx.HTTPError, ValueError, KeyError, IndexError) as exc:
+            logger.warning("Gemini transcription failed: %s", exc)
+            raise HTTPException(status_code=502, detail="Transcription service failed") from exc
+        return {"text": text, "model": model}
+
     form_data: dict[str, str] = {"model": settings.transcribe_model}
     if lang in {"en", "ta"}:
         form_data["language"] = lang
     prompt = env("VEGA_TRANSCRIBE_PROMPT")
     if prompt:
         form_data["prompt"] = prompt
-
     try:
         async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(
@@ -291,11 +346,7 @@ async def transcribe(
     except httpx.HTTPError as exc:
         logger.warning("Whisper transcription failed: %s", exc)
         raise HTTPException(status_code=502, detail="Transcription service failed") from exc
-
-    return {
-        "text": (payload.get("text") or "").strip(),
-        "model": settings.transcribe_model,
-    }
+    return {"text": (payload.get("text") or "").strip(), "model": settings.transcribe_model}
 
 
 @app.post("/api/vision")
@@ -305,10 +356,10 @@ async def analyze_screen(
     lang: str = Form(default="auto"),
 ) -> dict:
     """Analyse a screenshot with a vision model and save the exchange."""
-    if not settings.openai_api_key:
+    if not settings.llm_api_key:
         raise HTTPException(
             status_code=503,
-            detail="Screen vision needs OPENAI_API_KEY. Add it to backend/.env and restart.",
+            detail="Screen vision needs GEMINI_API_KEY or OPENAI_API_KEY.",
         )
     if lang not in {"auto", "en", "ta"}:
         lang = "auto"

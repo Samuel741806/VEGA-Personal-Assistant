@@ -53,6 +53,10 @@ def _truthy(name: str, default: bool = False) -> bool:
 
 class Settings:
     @property
+    def gemini_api_key(self) -> str:
+        return env("GEMINI_API_KEY") or env("GOOGLE_API_KEY")
+
+    @property
     def db_path(self) -> Path:
         raw = env("VEGA_DB_PATH") or env("JARVIS_DB_PATH")
         if not raw:
@@ -65,11 +69,30 @@ class Settings:
         return env("OPENAI_API_KEY")
 
     @property
+    def llm_api_key(self) -> str:
+        return self.openai_api_key or self.gemini_api_key
+
+    @property
+    def llm_provider(self) -> str:
+        if self.gemini_api_key and not self.openai_api_key:
+            return "gemini"
+        if self.openai_api_key:
+            return "openai"
+        return "demo"
+
+    @property
     def openai_base_url(self) -> str:
+        if self.gemini_api_key and not self.openai_api_key:
+            return env(
+                "GEMINI_BASE_URL",
+                "https://generativelanguage.googleapis.com/v1beta/openai",
+            ).rstrip("/")
         return env("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
 
     @property
     def openai_model(self) -> str:
+        if self.gemini_api_key and not self.openai_api_key:
+            return env("GEMINI_MODEL", "gemini-2.5-flash")
         return env("OPENAI_MODEL", "gpt-4o-mini")
 
     @property
@@ -97,7 +120,7 @@ class Settings:
 
     @property
     def llm_configured(self) -> bool:
-        return bool(self.openai_api_key)
+        return bool(self.llm_api_key)
 
     @property
     def search_provider(self) -> str:

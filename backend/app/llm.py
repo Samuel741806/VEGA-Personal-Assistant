@@ -32,7 +32,7 @@ async def complete(
         "max_tokens": max_tokens,
     }
     headers = {
-        "Authorization": f"Bearer {settings.openai_api_key}",
+        "Authorization": f"Bearer {settings.llm_api_key}",
         "Content-Type": "application/json",
     }
     url = f"{settings.openai_base_url}/chat/completions"

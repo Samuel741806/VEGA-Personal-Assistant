@@ -1075,15 +1075,15 @@ export default function LoginPage() {
         reply = tri(
             lang,
             ta=(
-                "இந்த code request-க்கு LLM brain தேவை. `OPENAI_API_KEY` (அல்லது Ollama/OpenRouter) set பண்ணினா "
+                "இந்த code request-க்கு LLM brain தேவை. `GEMINI_API_KEY`, `OPENAI_API_KEY` (அல்லது Ollama/OpenRouter) set பண்ணினா "
                 "நான் complete code எழுதுவேன். Login page demo வேணும்னா \"React login page code\"-னு கேளுங்க — அது offline-லயே work ஆகும்."
             ),
             en=(
-                "Arbitrary code generation needs the LLM brain. Set `OPENAI_API_KEY` (or point `OPENAI_BASE_URL` at Ollama/OpenRouter) "
+                "Arbitrary code generation needs the LLM brain. Set `GEMINI_API_KEY` or `OPENAI_API_KEY` (or point `OPENAI_BASE_URL` at Ollama/OpenRouter) "
                 "and I'll write complete code. The React login page demo works offline — just ask for “React login page code”."
             ),
             mixed=(
-                "Full code generation-க்கு LLM key தேவை (`OPENAI_API_KEY` / Ollama / OpenRouter). "
+                "Full code generation-க்கு LLM key தேவை (`GEMINI_API_KEY` / `OPENAI_API_KEY` / Ollama / OpenRouter). "
                 "React login page demo offline-லயே work ஆகும் — அதைக் கேளுங்க."
             ),
         )
@@ -1136,17 +1136,17 @@ export default function LoginPage() {
         capabilities_hint = tri(
             lang,
             ta=(
-                "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\n"
+                "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `GEMINI_API_KEY` அல்லது `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\n"
                 "இப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, "
                 "**\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**."
             ),
             en=(
-                "I don't have a confident offline answer for that one. Add an `OPENAI_API_KEY` for full reasoning.\n\n"
+                "I don't have a confident offline answer for that one. Add `GEMINI_API_KEY` or `OPENAI_API_KEY` for full reasoning.\n\n"
                 "In the meantime try: **“Give me an AI Engineer roadmap”**, **“Chennai weather today”**, "
                 "or **“Add a task for tomorrow”**."
             ),
             mixed=(
-                "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\n"
+                "இதுக்கு offline brain-ல் confident answer இல்லை. `GEMINI_API_KEY` அல்லது `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\n"
                 "Try: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**."
             ),
         )
