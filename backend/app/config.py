@@ -9,8 +9,15 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from typing import Final
+
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = BACKEND_DIR / "data" / "vega.sqlite"
+ON_VERCEL: Final[bool] = bool(os.getenv("VERCEL"))
+DEFAULT_DB_PATH = (
+    Path("/tmp/vega.sqlite")
+    if ON_VERCEL
+    else BACKEND_DIR / "data" / "vega.sqlite"
+)
 LEGACY_DB_PATH = BACKEND_DIR / "data" / "jarvis.sqlite"
 
 
@@ -102,6 +109,8 @@ class Settings:
 
     @property
     def computer_control_enabled(self) -> bool:
+        if ON_VERCEL:
+            return False
         return _truthy("VEGA_COMPUTER_CONTROL", True)
 
     @property
