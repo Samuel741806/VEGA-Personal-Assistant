@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# Secrets and local environment — never commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# ---------------------------------------------------------------------------
+# Python / backend
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local databases and evaluation scratch files
+*.sqlite
+*.sqlite-*
+*.db
+backend/data/
+evaluation/.eval.sqlite*
+
+# ---------------------------------------------------------------------------
+# Node / Next.js / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Generated evaluation outputs (keep the committed *_baseline.* files)
+# ---------------------------------------------------------------------------
+evaluation/results.json
+evaluation/report.md
+
+# ---------------------------------------------------------------------------
+# Editors / IDEs
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# OS and logs
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

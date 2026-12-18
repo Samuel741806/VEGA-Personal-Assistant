@@ -1,0 +1,2559 @@
+{
+  "meta": {
+    "label": "baseline",
+    "timestamp": "2026-12-16T13:54:24",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dataset": "dataset.jsonl",
+    "dataset_sha256": "7255ea605494af48fb89bf0995d3b33d9629153626e729a54b684b041bfd3050",
+    "cases": 80,
+    "llm": "demo (no API key)",
+    "tools": "weather, search and app launch mocked",
+    "database": "temporary SQLite seeded per case"
+  },
+  "summary": {
+    "cases": 80,
+    "intent_correct": 70,
+    "intent_accuracy": 87.5,
+    "content_cases": 52,
+    "content_correct": 45,
+    "content_accuracy": 86.5,
+    "response_language_correct": 79,
+    "response_language_accuracy": 98.8,
+    "language_correct": 62,
+    "language_accuracy": 95.4,
+    "tanglish_usable": 14,
+    "tanglish_cases": 15,
+    "tanglish_usable_accuracy": 93.3,
+    "end_to_end_correct": 67,
+    "end_to_end_accuracy": 83.8,
+    "latency_p50_ms": 24.18,
+    "latency_p95_ms": 34.12
+  },
+  "by_style": {
+    "en": {
+      "total": 29,
+      "intent_correct": 29,
+      "intent_accuracy": 100.0,
+      "response_correct": 29,
+      "response_accuracy": 100.0,
+      "language_accuracy": 100.0
+    },
+    "ta": {
+      "total": 18,
+      "intent_correct": 14,
+      "intent_accuracy": 77.8,
+      "response_correct": 18,
+      "response_accuracy": 100.0,
+      "language_accuracy": 100.0
+    },
+    "mixed": {
+      "total": 18,
+      "intent_correct": 14,
+      "intent_accuracy": 77.8,
+      "response_correct": 18,
+      "response_accuracy": 100.0,
+      "language_accuracy": 83.3
+    },
+    "tanglish": {
+      "total": 15,
+      "intent_correct": 13,
+      "intent_accuracy": 86.7,
+      "response_correct": 14,
+      "response_accuracy": 93.3,
+      "language_accuracy": 93.3
+    }
+  },
+  "by_intent": {
+    "capabilities": {
+      "total": 5,
+      "correct": 4
+    },
+    "coding": {
+      "total": 3,
+      "correct": 3
+    },
+    "fallback": {
+      "total": 3,
+      "correct": 3
+    },
+    "greeting": {
+      "total": 7,
+      "correct": 5
+    },
+    "memory_query": {
+      "total": 4,
+      "correct": 3
+    },
+    "memory_update": {
+      "total": 5,
+      "correct": 5
+    },
+    "roadmap": {
+      "total": 5,
+      "correct": 5
+    },
+    "search": {
+      "total": 5,
+      "correct": 5
+    },
+    "system_open": {
+      "total": 8,
+      "correct": 8
+    },
+    "task_add": {
+      "total": 5,
+      "correct": 3
+    },
+    "task_complete": {
+      "total": 5,
+      "correct": 5
+    },
+    "task_list": {
+      "total": 7,
+      "correct": 6
+    },
+    "thanks": {
+      "total": 6,
+      "correct": 4
+    },
+    "time": {
+      "total": 4,
+      "correct": 3
+    },
+    "weather": {
+      "total": 8,
+      "correct": 8
+    }
+  },
+  "confusion": {
+    "en": {
+      "en": 29
+    },
+    "ta": {
+      "ta": 18
+    },
+    "mixed": {
+      "mixed": 15,
+      "ta": 3
+    }
+  },
+  "failures": [
+    {
+      "id": "ta_greet_1",
+      "style": "ta",
+      "text": "வணக்கம் வேகா",
+      "expected_intent": "greeting",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 25.38,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_thanks_1",
+      "style": "ta",
+      "text": "நன்றி வேகா",
+      "expected_intent": "thanks",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 26.98,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_cap_1",
+      "style": "ta",
+      "text": "உன்னைப் பற்றி சொல்லு",
+      "expected_intent": "capabilities",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 26.54,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_task_add_1",
+      "style": "ta",
+      "text": "நாளை மாலை 5 மணிக்கு அறிக்கை சமர்ப்பிக்கும் பணி சேர்",
+      "expected_intent": "task_add",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "அறிக்கை"
+      ],
+      "content_ok": false,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 24.45,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_road_1",
+      "style": "ta",
+      "text": "தரவு விஞ்ஞானி எப்படி ஆகலாம்?",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Data Scientist"
+      ],
+      "content_ok": false,
+      "reply": "சரி Karthik. **AI Engineer** ஆக இதோ practical roadmap — இந்த வாரமே ஆரம்பிக்கலாம்.\n\n### AI Engineer ஆகுவதற்கான roadmap (2026)\n\n**Phase 1 — அடிப்படைகள் (Weeks 1–4)**\n- Python, Git and command-line basics; 30 min of problem solving daily.\n- Linear algebra, probability and statistics — enough to read ML papers.\n- Ship a small CLI tool (e.g. expense tracker) to build coding muscle.\n\n**Phase 2 — Data + ML (Weeks 5–10)**\n- NumPy, Pandas, Matplotlib; clean and explore a real dataset end to end.\n- scikit-learn: regression, classification, clustering, cross-validation and metrics.\n- Finish Kaggle Learn + one competition notebook; document what worked.\n\n**Phase 3 — Deep Learning (Weeks 11–16)**\n- PyTorch fundamentals; build a neural net from scratch, then CNN and transformer intuition.\n- Karpathy's “Neural Networks: Zero to Hero” + fast.ai practical deep learning.\n- Train an image classifier and a small text classifier; log experiments.\n\n**Phase 4 — GenAI + LLM Engineering (Weeks 17–22)**\n- Prompting, structured outputs, function calling and evaluation.\n- Embeddings, vector databases, RAG pipelines and agent tool use.\n- Serve a model with FastAPI; add streaming, logging and cost controls.\n\n**Phase 5 — Portfolio Projects (Weeks 23–28)**\n- Project 1: this bilingual VEGA assistant (voice + memory + tools).\n- Project 2: RAG document Q&A over Tamil/English PDFs, deployed publicly.\n- Project 3: fine-tune or evaluate a model; publish a clear report with metrics.\n- Every project: GitHub README, architecture diagram, demo video, live link.\n\n**Phase 6 — வேலைக்குத் தயாராதல் (Weeks 29–32)**\n- Resume + LinkedIn focused on shipped projects and measurable results.\n- Revise ML fundamentals, DSA and system-design basics for interviews.\n- Apply to 5 roles a week, do mock interviews, contribute to one open-source repo.\n\nஒவ்வொரு phase முடிந்ததும் ஒரு project ship பண்ணுங்க. தினமும் 2 மணி நேரம் + weekly demo = சுமார் 6–8 months-ல் job-ready.",
+      "latency_ms": 24.7,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_greet_1",
+      "style": "mixed",
+      "text": "வணக்கம் VEGA",
+      "expected_intent": "greeting",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 28.09,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_thanks_1",
+      "style": "mixed",
+      "text": "நன்றி VEGA, super",
+      "expected_intent": "thanks",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 24.41,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_weather_2",
+      "style": "mixed",
+      "text": "நாளை Madurai-ல rain வருமா?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "மதுரை"
+      ],
+      "content_ok": false,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 22.52,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_add_1",
+      "style": "mixed",
+      "text": "நாளை மாலை 5 மணிக்கு AI assignment submit task வை",
+      "expected_intent": "task_add",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI assignment"
+      ],
+      "content_ok": false,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 28.37,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_list_2",
+      "style": "mixed",
+      "text": "இன்று என்ன task இருக்கு?",
+      "expected_intent": "task_list",
+      "actual_intent": "search",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Project review"
+      ],
+      "content_ok": false,
+      "reply": "“இன்று என்ன task இருக்கு” — live results இதோ:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources கீழே. Deeper summary-க்கு LLM key set பண்ணுங்க.",
+      "latency_ms": 23.51,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_mem_1",
+      "style": "tanglish",
+      "text": "en peru Karthik",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "en",
+      "language_ok": false,
+      "response_lang_ok": false,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "I'll remember your name is Karthik.",
+      "latency_ms": 26.67,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_mem_q_1",
+      "style": "tanglish",
+      "text": "en peru enna",
+      "expected_intent": "memory_query",
+      "actual_intent": "memory_update",
+      "intent_ok": false,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": false,
+      "reply": "உங்கள் பெயர் enna — நினைவில் வைத்துக்கொள்கிறேன்.",
+      "latency_ms": 32.99,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "enna",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_time_1",
+      "style": "tanglish",
+      "text": "ippo time enna",
+      "expected_intent": "time",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 23.81,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_weather_1",
+      "style": "tanglish",
+      "text": "Chennai weather epdi irukku",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chennai"
+      ],
+      "content_ok": false,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 21.34,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    }
+  ],
+  "results": [
+    {
+      "id": "en_greet_1",
+      "style": "en",
+      "text": "Hello VEGA",
+      "expected_intent": "greeting",
+      "actual_intent": "greeting",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Vanakkam Karthik! VEGA online. Ask me about weather, tasks, what I remember, web research or a learning roadmap — in English or Tamil.",
+      "latency_ms": 18.27,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_greet_2",
+      "style": "en",
+      "text": "Good morning",
+      "expected_intent": "greeting",
+      "actual_intent": "greeting",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Vanakkam Karthik! VEGA online. Ask me about weather, tasks, what I remember, web research or a learning roadmap — in English or Tamil.",
+      "latency_ms": 18.33,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_greet_3",
+      "style": "en",
+      "text": "Hi, how are you?",
+      "expected_intent": "greeting",
+      "actual_intent": "greeting",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Vanakkam Karthik! VEGA online. Ask me about weather, tasks, what I remember, web research or a learning roadmap — in English or Tamil.",
+      "latency_ms": 19.75,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_thanks_1",
+      "style": "en",
+      "text": "Thank you, VEGA",
+      "expected_intent": "thanks",
+      "actual_intent": "thanks",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Anytime! Ping me whenever you need something else.",
+      "latency_ms": 17.95,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_thanks_2",
+      "style": "en",
+      "text": "Good night VEGA",
+      "expected_intent": "thanks",
+      "actual_intent": "thanks",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Anytime! Ping me whenever you need something else.",
+      "latency_ms": 27.21,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_thanks_3",
+      "style": "en",
+      "text": "Super, VEGA",
+      "expected_intent": "thanks",
+      "actual_intent": "thanks",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Anytime! Ping me whenever you need something else.",
+      "latency_ms": 18.36,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_cap_1",
+      "style": "en",
+      "text": "Who are you?",
+      "expected_intent": "capabilities",
+      "actual_intent": "capabilities",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "I'm VEGA — a calm, bilingual personal AI agent. What works right now:\n\n- **Weather** — live Open-Meteo data (no key needed)\n- **Tasks** — add, list and complete in English or Tamil\n- **Memory** — your name, goal and preferences persist in SQLite\n- **Web research** — live search with sources\n- **Roadmaps** — AI Engineer, Data Scientist, Full Stack\n- **Voice** — browser mic, plus Whisper mixed Tamil/English with a key\n- **Screen vision** — screenshot understanding with a vision model\n- **Computer control** — open Chrome, VS Code and folders locally\n\nAdd an LLM key for open-ended reasoning, code generation and screen vision.",
+      "latency_ms": 18.23,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_cap_2",
+      "style": "en",
+      "text": "What can you do?",
+      "expected_intent": "capabilities",
+      "actual_intent": "capabilities",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "I'm VEGA — a calm, bilingual personal AI agent. What works right now:\n\n- **Weather** — live Open-Meteo data (no key needed)\n- **Tasks** — add, list and complete in English or Tamil\n- **Memory** — your name, goal and preferences persist in SQLite\n- **Web research** — live search with sources\n- **Roadmaps** — AI Engineer, Data Scientist, Full Stack\n- **Voice** — browser mic, plus Whisper mixed Tamil/English with a key\n- **Screen vision** — screenshot understanding with a vision model\n- **Computer control** — open Chrome, VS Code and folders locally\n\nAdd an LLM key for open-ended reasoning, code generation and screen vision.",
+      "latency_ms": 17.16,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_cap_3",
+      "style": "en",
+      "text": "VEGA, what are your features?",
+      "expected_intent": "capabilities",
+      "actual_intent": "capabilities",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "I'm VEGA — a calm, bilingual personal AI agent. What works right now:\n\n- **Weather** — live Open-Meteo data (no key needed)\n- **Tasks** — add, list and complete in English or Tamil\n- **Memory** — your name, goal and preferences persist in SQLite\n- **Web research** — live search with sources\n- **Roadmaps** — AI Engineer, Data Scientist, Full Stack\n- **Voice** — browser mic, plus Whisper mixed Tamil/English with a key\n- **Screen vision** — screenshot understanding with a vision model\n- **Computer control** — open Chrome, VS Code and folders locally\n\nAdd an LLM key for open-ended reasoning, code generation and screen vision.",
+      "latency_ms": 15.92,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_weather_1",
+      "style": "en",
+      "text": "What's the weather in Chennai today?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chennai"
+      ],
+      "content_ok": true,
+      "reply": "Chennai: 31°C right now (feels like 33°C), partly cloudy. Today's high is 34°C with a low of 26°C; rain chance peaks at 40% in the evening. Tomorrow: 33°C / 25°C with 30% rain.",
+      "latency_ms": 20.5,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_weather_2",
+      "style": "en",
+      "text": "Will it rain in Madurai tomorrow?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Madurai"
+      ],
+      "content_ok": true,
+      "reply": "Madurai: 33°C right now (feels like 35°C), partly cloudy. Today's high is 36°C with a low of 28°C; rain chance peaks at 40% in the evening. Tomorrow: 35°C / 27°C with 30% rain.",
+      "latency_ms": 20.31,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Madurai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_add_1",
+      "style": "en",
+      "text": "Add a task to submit the AI assignment tomorrow at 5 PM",
+      "expected_intent": "task_add",
+      "actual_intent": "task_add",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "Done — “submit the AI assignment” added for Tomorrow 5:00 PM.",
+      "latency_ms": 34.12,
+      "actions": [
+        {
+          "type": "task_created",
+          "task": {
+            "id": 4,
+            "title": "submit the AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T17:00",
+            "priority": "normal",
+            "status": "todo",
+            "created_at": "2026-12-16T13:54:19",
+            "completed_at": null
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_add_2",
+      "style": "en",
+      "text": "Remind me to call mom at 7 PM",
+      "expected_intent": "task_add",
+      "actual_intent": "task_add",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "call mom"
+      ],
+      "content_ok": true,
+      "reply": "Done — “call mom” added for Today 7:00 PM.",
+      "latency_ms": 28.69,
+      "actions": [
+        {
+          "type": "task_created",
+          "task": {
+            "id": 4,
+            "title": "call mom",
+            "notes": "",
+            "due_at": "2026-12-16T19:00",
+            "priority": "normal",
+            "status": "todo",
+            "created_at": "2026-12-16T13:54:19",
+            "completed_at": null
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_list_1",
+      "style": "en",
+      "text": "Show my tasks for tomorrow",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "Here are tomorrow's open tasks:\n1. Submit AI assignment — Tomorrow 5:00 PM\n\nWhen one is done, say \"complete <task>\".",
+      "latency_ms": 25.79,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_list_2",
+      "style": "en",
+      "text": "What are my open tasks?",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Project review",
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "Here are your open tasks:\n1. Project review — Today 10:00 AM\n2. Submit AI assignment — Tomorrow 5:00 PM\n\nWhen one is done, say \"complete <task>\".",
+      "latency_ms": 25.85,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_done_1",
+      "style": "en",
+      "text": "Complete the AI assignment task",
+      "expected_intent": "task_complete",
+      "actual_intent": "task_complete",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "✓ “Submit AI assignment” marked complete. Nice work!",
+      "latency_ms": 31.65,
+      "actions": [
+        {
+          "type": "task_updated",
+          "task": {
+            "id": 1,
+            "title": "Submit AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T17:00",
+            "priority": "normal",
+            "status": "done",
+            "created_at": "2026-12-16T13:54:19",
+            "completed_at": "2026-12-16T13:54:19"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_task_done_2",
+      "style": "en",
+      "text": "Mark task #2 as done",
+      "expected_intent": "task_complete",
+      "actual_intent": "task_complete",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Project review"
+      ],
+      "content_ok": true,
+      "reply": "✓ “Project review” marked complete. Nice work!",
+      "latency_ms": 33.72,
+      "actions": [
+        {
+          "type": "task_updated",
+          "task": {
+            "id": 2,
+            "title": "Project review",
+            "notes": "",
+            "due_at": "2026-12-16T10:00",
+            "priority": "normal",
+            "status": "done",
+            "created_at": "2026-12-16T13:54:19",
+            "completed_at": "2026-12-16T13:54:20"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_mem_upd_1",
+      "style": "en",
+      "text": "My name is Karthik",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "I'll remember your name is Karthik.",
+      "latency_ms": 29.38,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_mem_upd_2",
+      "style": "en",
+      "text": "Remember that I prefer morning study sessions",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "morning study sessions"
+      ],
+      "content_ok": true,
+      "reply": "Noted: “I prefer morning study sessions”",
+      "latency_ms": 34.17,
+      "actions": [
+        {
+          "type": "fact_added",
+          "fact": {
+            "id": 1,
+            "text": "I prefer morning study sessions",
+            "tags": "explicit",
+            "created_at": "2026-12-16T13:54:20"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_mem_q_1",
+      "style": "en",
+      "text": "What do you know about me?",
+      "expected_intent": "memory_query",
+      "actual_intent": "memory_query",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "Here's what I remember about you:\n- **Name:** Karthik\n- **Goal:** AI Engineer\n- **City:** Chennai\n\nSay “remember that …” to teach me something new.",
+      "latency_ms": 24.64,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_road_1",
+      "style": "en",
+      "text": "Give me a roadmap to become an AI Engineer",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI Engineer"
+      ],
+      "content_ok": true,
+      "reply": "Here's a practical **AI Engineer** roadmap you can start this week, Karthik.\n\n### AI Engineer roadmap (2026)\n\n**Phase 1 — Foundations (Weeks 1–4)**\n- Python, Git and command-line basics; 30 min of problem solving daily.\n- Linear algebra, probability and statistics — enough to read ML papers.\n- Ship a small CLI tool (e.g. expense tracker) to build coding muscle.\n\n**Phase 2 — Data + Machine Learning (Weeks 5–10)**\n- NumPy, Pandas, Matplotlib; clean and explore a real dataset end to end.\n- scikit-learn: regression, classification, clustering, cross-validation and metrics.\n- Finish Kaggle Learn + one competition notebook; document what worked.\n\n**Phase 3 — Deep Learning (Weeks 11–16)**\n- PyTorch fundamentals; build a neural net from scratch, then CNN and transformer intuition.\n- Karpathy's “Neural Networks: Zero to Hero” + fast.ai practical deep learning.\n- Train an image classifier and a small text classifier; log experiments.\n\n**Phase 4 — GenAI + LLM Engineering (Weeks 17–22)**\n- Prompting, structured outputs, function calling and evaluation.\n- Embeddings, vector databases, RAG pipelines and agent tool use.\n- Serve a model with FastAPI; add streaming, logging and cost controls.\n\n**Phase 5 — Portfolio Projects (Weeks 23–28)**\n- Project 1: this bilingual VEGA assistant (voice + memory + tools).\n- Project 2: RAG document Q&A over Tamil/English PDFs, deployed publicly.\n- Project 3: fine-tune or evaluate a model; publish a clear report with metrics.\n- Every project: GitHub README, architecture diagram, demo video, live link.\n\n**Phase 6 — Job Readiness (Weeks 29–32)**\n- Resume + LinkedIn focused on shipped projects and measurable results.\n- Revise ML fundamentals, DSA and system-design basics for interviews.\n- Apply to 5 roles a week, do mock interviews, contribute to one open-source repo.\n\nShip one small project at the end of each phase. Two focused hours a day plus a weekly demo puts you at job-ready in roughly 6–8 months.",
+      "latency_ms": 24.24,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_road_2",
+      "style": "en",
+      "text": "How to become a data scientist?",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Data Scientist"
+      ],
+      "content_ok": true,
+      "reply": "Here's a practical **Data Scientist** roadmap you can start this week, Karthik.\n\n### Data Scientist roadmap (2026)\n\n**Phase 1 — Python + SQL (Weeks 1–4)**\n- Python, Pandas and SQL joins/window functions; practise on real tables.\n- Statistics: distributions, hypothesis testing, confidence intervals, A/B tests.\n\n**Phase 2 — Exploratory Analysis (Weeks 5–8)**\n- Clean messy data; build dashboards with Matplotlib/Seaborn or Power BI.\n- Write one strong analysis report with clear business recommendations.\n\n**Phase 3 — Machine Learning (Weeks 9–14)**\n- Supervised + unsupervised learning, feature engineering, model evaluation.\n- Use scikit-learn and XGBoost; track experiments and explain trade-offs.\n\n**Phase 4 — GenAI for Data Work (Weeks 15–18)**\n- LLM-assisted EDA, text classification, embeddings and RAG over reports.\n- Add one GenAI project to show modern skills.\n\n**Phase 5 — Portfolio (Weeks 19–24)**\n- Three end-to-end projects: prediction, analytics dashboard, RAG assistant.\n- Publish notebooks plus a short write-up aimed at a non-technical reader.\n\n**Phase 6 — Interviews (Weeks 25–28)**\n- SQL/Python rounds, case studies, ML theory and behavioural stories.\n- Apply weekly and iterate your resume based on responses.\n\nShip one small project at the end of each phase. Two focused hours a day plus a weekly demo puts you at job-ready in roughly 6–8 months.",
+      "latency_ms": 31.41,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "data scientist",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_time_1",
+      "style": "en",
+      "text": "What time is it?",
+      "expected_intent": "time",
+      "actual_intent": "time",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "It's Wednesday, 16 December 2026, 1:54 PM.",
+      "latency_ms": 21.83,
+      "actions": [],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_open_1",
+      "style": "en",
+      "text": "Open VS Code",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Visual Studio Code"
+      ],
+      "content_ok": true,
+      "reply": "Opening Visual Studio Code now.",
+      "latency_ms": 22.1,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "vscode",
+          "label": "Visual Studio Code"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_open_2",
+      "style": "en",
+      "text": "Launch Chrome",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chrome"
+      ],
+      "content_ok": true,
+      "reply": "Opening Google Chrome now.",
+      "latency_ms": 25.39,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "chrome",
+          "label": "Google Chrome"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_search_1",
+      "style": "en",
+      "text": "Latest AI news",
+      "expected_intent": "search",
+      "actual_intent": "search",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI"
+      ],
+      "content_ok": true,
+      "reply": "Here's what I found for “Latest AI news”:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources are linked below. Add an LLM key for a deeper, cited summary.",
+      "latency_ms": 25.05,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_search_2",
+      "style": "en",
+      "text": "Compare ChatGPT and Gemini",
+      "expected_intent": "search",
+      "actual_intent": "search",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "Here's what I found for “Compare ChatGPT and Gemini”:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources are linked below. Add an LLM key for a deeper, cited summary.",
+      "latency_ms": 25.52,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "en_code_1",
+      "style": "en",
+      "text": "Write a React login page code",
+      "expected_intent": "coding",
+      "actual_intent": "coding",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "useState"
+      ],
+      "content_ok": true,
+      "reply": "Here's a ready-to-run React + Tailwind login page:\n\n```tsx\n\"use client\";\n\nimport { useState } from \"react\";\n\nexport default function LoginPage() {\n  const [email, setEmail] = useState(\"\");\n  const [password, setPassword] = useState(\"\");\n  const [error, setError] = useState(\"\");\n  const [loading, setLoading] = useState(false);\n\n  async function handleSubmit(event: React.FormEvent) {\n    event.preventDefault();\n    setError(\"\");\n    if (!email.includes(\"@\") || password.length < 6) {\n      setError(\"Enter a valid email and a password with 6+ characters.\");\n      return;\n    }\n    setLoading(true);\n    try {\n      const response = await fetch(\"/api/login\", {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ email, password }),\n      });\n      if (!response.ok) throw new Error(\"Login failed\");\n      window.location.href = \"/dashboard\";\n    } catch {\n      setError(\"Could not sign in. Check your credentials.\");\n    } finally {\n      setLoading(false);\n    }\n  }\n\n  return (\n    <main className=\"flex min-h-screen items-center justify-center bg-slate-950 px-4\">\n      <form onSubmit={handleSubmit} className=\"w-full max-w-sm space-y-4 rounded-2xl border border-white/10 bg-slate-900/80 p-8\">\n        <h1 className=\"text-2xl font-semibold text-white\">Sign in</h1>\n        {error && <p className=\"rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300\">{error}</p>}\n        <input\n          type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)}\n          placeholder=\"you@example.com\" required\n          className=\"w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-400\"\n        />\n        <input\n          type=\"password\" value={password} onChange={(e) => setPassword(e.target.value)}\n          placeholder=\"Password\" required\n          className=\"w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-400\"\n        />\n        <button disabled={loading} className=\"w-full rounded-lg bg-cyan-400 px-4 py-2 font-medium text-slate-950 disabled:opacity-60\">\n          {loading ? \"Signing in…\" : \"Sign in\"}\n        </button>\n      </form>\n    </main>\n  );\n}\n```\n\nImplement `/api/login` on your backend. In production, hash passwords and use HTTP-only session cookies.",
+      "latency_ms": 21.63,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "en_fallback_1",
+      "style": "en",
+      "text": "I feel tired today",
+      "expected_intent": "fallback",
+      "actual_intent": "fallback",
+      "intent_ok": true,
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "I don't have a confident offline answer for that one. Add an `OPENAI_API_KEY` for full reasoning.\n\nIn the meantime try: **“Give me an AI Engineer roadmap”**, **“Chennai weather today”**, or **“Add a task for tomorrow”**.",
+      "latency_ms": 29.24,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_greet_1",
+      "style": "ta",
+      "text": "வணக்கம் வேகா",
+      "expected_intent": "greeting",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 25.38,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_greet_2",
+      "style": "ta",
+      "text": "வணக்கம்!",
+      "expected_intent": "greeting",
+      "actual_intent": "greeting",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "வணக்கம் Karthik! VEGA தயார். Weather, tasks, memory, internet research, roadmap — எதுவும் கேளுங்க.",
+      "latency_ms": 19.12,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_thanks_1",
+      "style": "ta",
+      "text": "நன்றி வேகா",
+      "expected_intent": "thanks",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 26.98,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_cap_1",
+      "style": "ta",
+      "text": "உன்னைப் பற்றி சொல்லு",
+      "expected_intent": "capabilities",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 26.54,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_cap_2",
+      "style": "ta",
+      "text": "உன் பெயர் என்ன?",
+      "expected_intent": "capabilities",
+      "actual_intent": "capabilities",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "நான் VEGA — calm, bilingual personal AI agent. இப்போ இவை work ஆகும்:\n\n- **Weather** — live Open-Meteo data (key தேவையில்லை)\n- **Tasks** — add, list, complete (\"நாளைக்கு reminder வை\")\n- **Memory** — பெயர், goal, preferences நினைவில் வைப்பேன்\n- **Web research** — live search + sources\n- **Roadmaps** — AI Engineer, Data Scientist, Full Stack\n- **Voice** — browser mic; Whisper mixed Tamil/English (key)\n- **Screen vision** — screenshot படித்துச் சொல்லும் (key)\n- **Computer control** — Chrome, VS Code, folders (local only)\n\nLLM key set பண்ணினா open-ended reasoning, coding, vision எல்லாம் சேரும்.",
+      "latency_ms": 19.71,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_weather_1",
+      "style": "ta",
+      "text": "இன்று சென்னையில் வானிலை எப்படி?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "சென்னை"
+      ],
+      "content_ok": true,
+      "reply": "சென்னை-ல் இப்போது 31°C (உணர்வு 33°C), பகுதி மேகமூட்டம். இன்று அதிகபட்சம் 34°C, குறைந்தபட்சம் 26°C; மாலையில் மழை வாய்ப்பு 40%. நாளை 33°C / 25°C, மழை வாய்ப்பு 30%.",
+      "latency_ms": 21.2,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_weather_2",
+      "style": "ta",
+      "text": "நாளை மதுரையில் மழை பெய்யுமா?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "மதுரை"
+      ],
+      "content_ok": true,
+      "reply": "மதுரை-ல் இப்போது 33°C (உணர்வு 35°C), பகுதி மேகமூட்டம். இன்று அதிகபட்சம் 36°C, குறைந்தபட்சம் 28°C; மாலையில் மழை வாய்ப்பு 40%. நாளை 35°C / 27°C, மழை வாய்ப்பு 30%.",
+      "latency_ms": 24.78,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Madurai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_task_add_1",
+      "style": "ta",
+      "text": "நாளை மாலை 5 மணிக்கு அறிக்கை சமர்ப்பிக்கும் பணி சேர்",
+      "expected_intent": "task_add",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "அறிக்கை"
+      ],
+      "content_ok": false,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 24.45,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_task_list_1",
+      "style": "ta",
+      "text": "இன்றைய டாஸ்க் என்ன?",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Project review"
+      ],
+      "content_ok": true,
+      "reply": "உங்கள் open tasks:\n1. Project review — இன்று 10:00 AM\n2. Submit AI assignment — நாளை 5:00 PM\n\nமுடிந்ததும் \"complete task <பெயர்>\"-னு சொல்லுங்க.",
+      "latency_ms": 26.36,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_task_done_1",
+      "style": "ta",
+      "text": "#1 முடிந்தது",
+      "expected_intent": "task_complete",
+      "actual_intent": "task_complete",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "✓ “Submit AI assignment” முடிந்தது. Nice work!",
+      "latency_ms": 38.18,
+      "actions": [
+        {
+          "type": "task_updated",
+          "task": {
+            "id": 1,
+            "title": "Submit AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T17:00",
+            "priority": "normal",
+            "status": "done",
+            "created_at": "2026-12-16T13:54:21",
+            "completed_at": "2026-12-16T13:54:21"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_mem_upd_1",
+      "style": "ta",
+      "text": "என் பேர் கார்த்திக்",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "கார்த்திக்"
+      ],
+      "content_ok": true,
+      "reply": "உங்கள் பெயர் கார்த்திக் — நினைவில் வைத்துக்கொள்கிறேன்.",
+      "latency_ms": 35.05,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "கார்த்திக்",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_mem_q_1",
+      "style": "ta",
+      "text": "என்னைப் பற்றி சொல்லு",
+      "expected_intent": "memory_query",
+      "actual_intent": "memory_query",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "உங்களைப் பற்றி நான் நினைவில் வைத்திருப்பது:\n- **பெயர்:** Karthik\n- **லட்சியம்:** AI Engineer\n- **நகரம்:** Chennai\n\nவேற details சேர்க்க \"remember that …\" சொல்லுங்க.",
+      "latency_ms": 21.73,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_road_1",
+      "style": "ta",
+      "text": "தரவு விஞ்ஞானி எப்படி ஆகலாம்?",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Data Scientist"
+      ],
+      "content_ok": false,
+      "reply": "சரி Karthik. **AI Engineer** ஆக இதோ practical roadmap — இந்த வாரமே ஆரம்பிக்கலாம்.\n\n### AI Engineer ஆகுவதற்கான roadmap (2026)\n\n**Phase 1 — அடிப்படைகள் (Weeks 1–4)**\n- Python, Git and command-line basics; 30 min of problem solving daily.\n- Linear algebra, probability and statistics — enough to read ML papers.\n- Ship a small CLI tool (e.g. expense tracker) to build coding muscle.\n\n**Phase 2 — Data + ML (Weeks 5–10)**\n- NumPy, Pandas, Matplotlib; clean and explore a real dataset end to end.\n- scikit-learn: regression, classification, clustering, cross-validation and metrics.\n- Finish Kaggle Learn + one competition notebook; document what worked.\n\n**Phase 3 — Deep Learning (Weeks 11–16)**\n- PyTorch fundamentals; build a neural net from scratch, then CNN and transformer intuition.\n- Karpathy's “Neural Networks: Zero to Hero” + fast.ai practical deep learning.\n- Train an image classifier and a small text classifier; log experiments.\n\n**Phase 4 — GenAI + LLM Engineering (Weeks 17–22)**\n- Prompting, structured outputs, function calling and evaluation.\n- Embeddings, vector databases, RAG pipelines and agent tool use.\n- Serve a model with FastAPI; add streaming, logging and cost controls.\n\n**Phase 5 — Portfolio Projects (Weeks 23–28)**\n- Project 1: this bilingual VEGA assistant (voice + memory + tools).\n- Project 2: RAG document Q&A over Tamil/English PDFs, deployed publicly.\n- Project 3: fine-tune or evaluate a model; publish a clear report with metrics.\n- Every project: GitHub README, architecture diagram, demo video, live link.\n\n**Phase 6 — வேலைக்குத் தயாராதல் (Weeks 29–32)**\n- Resume + LinkedIn focused on shipped projects and measurable results.\n- Revise ML fundamentals, DSA and system-design basics for interviews.\n- Apply to 5 roles a week, do mock interviews, contribute to one open-source repo.\n\nஒவ்வொரு phase முடிந்ததும் ஒரு project ship பண்ணுங்க. தினமும் 2 மணி நேரம் + weekly demo = சுமார் 6–8 months-ல் job-ready.",
+      "latency_ms": 24.7,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_time_1",
+      "style": "ta",
+      "text": "இப்போது நேரம் என்ன?",
+      "expected_intent": "time",
+      "actual_intent": "time",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இன்று புதன் கிழமை, 16/12/2026. இப்போது 1:54 PM.",
+      "latency_ms": 20.03,
+      "actions": [],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_open_1",
+      "style": "ta",
+      "text": "குரோம் திற",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chrome"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Google Chrome திறக்கிறேன்.",
+      "latency_ms": 18.5,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "chrome",
+          "label": "Google Chrome"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_search_1",
+      "style": "ta",
+      "text": "சமீபத்திய செய்திகள் சொல்லு",
+      "expected_intent": "search",
+      "actual_intent": "search",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "“latest சமீபத்திய செய்திகள்” பற்றி இணையத்தில் கிடைத்தது:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources கீழே கொடுத்திருக்கேன். Deeper summary வேணும்னா LLM key set பண்ணுங்க.",
+      "latency_ms": 21.42,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "ta_code_1",
+      "style": "ta",
+      "text": "கோட் எழுது",
+      "expected_intent": "coding",
+      "actual_intent": "coding",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்த code request-க்கு LLM brain தேவை. `OPENAI_API_KEY` (அல்லது Ollama/OpenRouter) set பண்ணினா நான் complete code எழுதுவேன். Login page demo வேணும்னா \"React login page code\"-னு கேளுங்க — அது offline-லயே work ஆகும்.",
+      "latency_ms": 18.95,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "ta_fallback_1",
+      "style": "ta",
+      "text": "இன்று ரொம்ப டயர்டா இருக்கு",
+      "expected_intent": "fallback",
+      "actual_intent": "fallback",
+      "intent_ok": true,
+      "expected_lang": "ta",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இந்தக் கேள்விக்கு offline brain-ல் துல்லியமான பதில் இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nஇப்போ வேண்டுமானா இதை try பண்ணுங்க: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"இன்று Chennai weather\"**, அல்லது **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 25.68,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_greet_1",
+      "style": "mixed",
+      "text": "வணக்கம் VEGA",
+      "expected_intent": "greeting",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 28.09,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_thanks_1",
+      "style": "mixed",
+      "text": "நன்றி VEGA, super",
+      "expected_intent": "thanks",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 24.41,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_weather_1",
+      "style": "mixed",
+      "text": "இன்று Chennai weather எப்படி இருக்கு?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "சென்னை"
+      ],
+      "content_ok": true,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 20.55,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_weather_2",
+      "style": "mixed",
+      "text": "நாளை Madurai-ல rain வருமா?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "மதுரை"
+      ],
+      "content_ok": false,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 22.52,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_weather_3",
+      "style": "mixed",
+      "text": "Chennai-ல இன்று weather எப்படி?",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "சென்னை"
+      ],
+      "content_ok": true,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 22.13,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_add_1",
+      "style": "mixed",
+      "text": "நாளை மாலை 5 மணிக்கு AI assignment submit task வை",
+      "expected_intent": "task_add",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI assignment"
+      ],
+      "content_ok": false,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 28.37,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_list_1",
+      "style": "mixed",
+      "text": "Tomorrow என்ன tasks இருக்குனு சொல்லு.",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "சரி — tomorrow's open tasks இதோ:\n1. Submit AI assignment — Tomorrow 5:00 PM\n\nDone ஆனதும் \"complete <task>\" சொல்லுங்க.",
+      "latency_ms": 25.47,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_list_2",
+      "style": "mixed",
+      "text": "இன்று என்ன task இருக்கு?",
+      "expected_intent": "task_list",
+      "actual_intent": "search",
+      "intent_ok": false,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Project review"
+      ],
+      "content_ok": false,
+      "reply": "“இன்று என்ன task இருக்கு” — live results இதோ:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources கீழே. Deeper summary-க்கு LLM key set பண்ணுங்க.",
+      "latency_ms": 23.51,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_task_done_1",
+      "style": "mixed",
+      "text": "AI assignment task-ஐ முடிச்சிட்டேன்",
+      "expected_intent": "task_complete",
+      "actual_intent": "task_complete",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "✓ “Submit AI assignment” complete ஆகிவிட்டது. Super!",
+      "latency_ms": 29.84,
+      "actions": [
+        {
+          "type": "task_updated",
+          "task": {
+            "id": 1,
+            "title": "Submit AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T17:00",
+            "priority": "normal",
+            "status": "done",
+            "created_at": "2026-12-16T13:54:23",
+            "completed_at": "2026-12-16T13:54:23"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_mem_upd_1",
+      "style": "mixed",
+      "text": "என் பேர் Karthik, நான் AI Engineer ஆகணும்",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI Engineer"
+      ],
+      "content_ok": true,
+      "reply": "Goal “என் பேர் Karthik, நான் AI Engineer” save ஆகிவிட்டது. Roadmap கேளுங்க!",
+      "latency_ms": 44.07,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "என் பேர் Karthik, நான் AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_mem_q_1",
+      "style": "mixed",
+      "text": "என்னைப் பற்றி என்ன தெரியும்?",
+      "expected_intent": "memory_query",
+      "actual_intent": "memory_query",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "ta",
+      "language_ok": false,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "உங்களைப் பற்றி நான் நினைவில் வைத்திருப்பது:\n- **பெயர்:** Karthik\n- **லட்சியம்:** AI Engineer\n- **நகரம்:** Chennai\n\nவேற details சேர்க்க \"remember that …\" சொல்லுங்க.",
+      "latency_ms": 24.79,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_road_1",
+      "style": "mixed",
+      "text": "AI Engineer ஆகணும். Give me a roadmap.",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI Engineer"
+      ],
+      "content_ok": true,
+      "reply": "சரி Karthik, here's a step-by-step **AI Engineer** roadmap.\n\n### AI Engineer roadmap (2026)\n\n**Phase 1 — Foundations (Weeks 1–4)**\n- Python, Git and command-line basics; 30 min of problem solving daily.\n- Linear algebra, probability and statistics — enough to read ML papers.\n- Ship a small CLI tool (e.g. expense tracker) to build coding muscle.\n\n**Phase 2 — Data + Machine Learning (Weeks 5–10)**\n- NumPy, Pandas, Matplotlib; clean and explore a real dataset end to end.\n- scikit-learn: regression, classification, clustering, cross-validation and metrics.\n- Finish Kaggle Learn + one competition notebook; document what worked.\n\n**Phase 3 — Deep Learning (Weeks 11–16)**\n- PyTorch fundamentals; build a neural net from scratch, then CNN and transformer intuition.\n- Karpathy's “Neural Networks: Zero to Hero” + fast.ai practical deep learning.\n- Train an image classifier and a small text classifier; log experiments.\n\n**Phase 4 — GenAI + LLM Engineering (Weeks 17–22)**\n- Prompting, structured outputs, function calling and evaluation.\n- Embeddings, vector databases, RAG pipelines and agent tool use.\n- Serve a model with FastAPI; add streaming, logging and cost controls.\n\n**Phase 5 — Portfolio Projects (Weeks 23–28)**\n- Project 1: this bilingual VEGA assistant (voice + memory + tools).\n- Project 2: RAG document Q&A over Tamil/English PDFs, deployed publicly.\n- Project 3: fine-tune or evaluate a model; publish a clear report with metrics.\n- Every project: GitHub README, architecture diagram, demo video, live link.\n\n**Phase 6 — Job Readiness (Weeks 29–32)**\n- Resume + LinkedIn focused on shipped projects and measurable results.\n- Revise ML fundamentals, DSA and system-design basics for interviews.\n- Apply to 5 roles a week, do mock interviews, contribute to one open-source repo.\n\nஒவ்வொரு phase-லயும் ஒரு project ship பண்ணுங்க. Daily 2 hours + weekly demo = job-ready in ~6–8 months.",
+      "latency_ms": 23.38,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_time_1",
+      "style": "mixed",
+      "text": "இப்போ நேரம் என்ன?",
+      "expected_intent": "time",
+      "actual_intent": "time",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "ta",
+      "language_ok": false,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இன்று புதன் கிழமை, 16/12/2026. இப்போது 1:54 PM.",
+      "latency_ms": 20.31,
+      "actions": [],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_open_1",
+      "style": "mixed",
+      "text": "VEGA, VS Code open pannu",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "ta",
+      "language_ok": false,
+      "response_lang_ok": true,
+      "expect": [
+        "Visual Studio Code"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Visual Studio Code திறக்கிறேன்.",
+      "latency_ms": 22.65,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "vscode",
+          "label": "Visual Studio Code"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_open_2",
+      "style": "mixed",
+      "text": "Chrome-ஐ திற",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chrome"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Google Chrome open பண்றேன்.",
+      "latency_ms": 18.98,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "chrome",
+          "label": "Google Chrome"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_open_3",
+      "style": "mixed",
+      "text": "குரோம் browser திற",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chrome"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Google Chrome open பண்றேன்.",
+      "latency_ms": 24.01,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "chrome",
+          "label": "Google Chrome"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_search_1",
+      "style": "mixed",
+      "text": "Latest AI news சொல்லு",
+      "expected_intent": "search",
+      "actual_intent": "search",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI"
+      ],
+      "content_ok": true,
+      "reply": "“Latest AI news” — live results இதோ:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources கீழே. Deeper summary-க்கு LLM key set பண்ணுங்க.",
+      "latency_ms": 23.25,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "mixed_code_1",
+      "style": "mixed",
+      "text": "React login page code எழுது",
+      "expected_intent": "coding",
+      "actual_intent": "coding",
+      "intent_ok": true,
+      "expected_lang": "mixed",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "useState"
+      ],
+      "content_ok": true,
+      "reply": "இதோ React + Tailwind login page — copy பண்ணி use பண்ணலாம்:\n\n```tsx\n\"use client\";\n\nimport { useState } from \"react\";\n\nexport default function LoginPage() {\n  const [email, setEmail] = useState(\"\");\n  const [password, setPassword] = useState(\"\");\n  const [error, setError] = useState(\"\");\n  const [loading, setLoading] = useState(false);\n\n  async function handleSubmit(event: React.FormEvent) {\n    event.preventDefault();\n    setError(\"\");\n    if (!email.includes(\"@\") || password.length < 6) {\n      setError(\"Enter a valid email and a password with 6+ characters.\");\n      return;\n    }\n    setLoading(true);\n    try {\n      const response = await fetch(\"/api/login\", {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ email, password }),\n      });\n      if (!response.ok) throw new Error(\"Login failed\");\n      window.location.href = \"/dashboard\";\n    } catch {\n      setError(\"Could not sign in. Check your credentials.\");\n    } finally {\n      setLoading(false);\n    }\n  }\n\n  return (\n    <main className=\"flex min-h-screen items-center justify-center bg-slate-950 px-4\">\n      <form onSubmit={handleSubmit} className=\"w-full max-w-sm space-y-4 rounded-2xl border border-white/10 bg-slate-900/80 p-8\">\n        <h1 className=\"text-2xl font-semibold text-white\">Sign in</h1>\n        {error && <p className=\"rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300\">{error}</p>}\n        <input\n          type=\"email\" value={email} onChange={(e) => setEmail(e.target.value)}\n          placeholder=\"you@example.com\" required\n          className=\"w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-400\"\n        />\n        <input\n          type=\"password\" value={password} onChange={(e) => setPassword(e.target.value)}\n          placeholder=\"Password\" required\n          className=\"w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-400\"\n        />\n        <button disabled={loading} className=\"w-full rounded-lg bg-cyan-400 px-4 py-2 font-medium text-slate-950 disabled:opacity-60\">\n          {loading ? \"Signing in…\" : \"Sign in\"}\n        </button>\n      </form>\n    </main>\n  );\n}\n```\n\n`/api/login` endpoint-ஐ உங்கள் backend-ல் implement பண்ணுங்க. Real app-ல் password hashing + HTTP-only session cookie use பண்ணுங்க.\n\n\n\nImplement `/api/login` on your backend. In production, hash passwords and use HTTP-only session cookies.",
+      "latency_ms": 23.31,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_greet_1",
+      "style": "tanglish",
+      "text": "vanakkam VEGA",
+      "expected_intent": "greeting",
+      "actual_intent": "greeting",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "வணக்கம் Karthik! VEGA தயார். Weather, tasks, memory, internet research, roadmap — எதுவும் கேளுங்க.",
+      "latency_ms": 18.84,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_thanks_1",
+      "style": "tanglish",
+      "text": "nandri VEGA",
+      "expected_intent": "thanks",
+      "actual_intent": "thanks",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "பரவாயில்லை Karthik! வேறு எதுவும் தேவைப்பட்டா சொல்லுங்க.",
+      "latency_ms": 17.85,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_task_list_1",
+      "style": "tanglish",
+      "text": "Tomorrow enna tasks irukku sollu",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "சரி — tomorrow's open tasks இதோ:\n1. Submit AI assignment — Tomorrow 5:00 PM\n\nDone ஆனதும் \"complete <task>\" சொல்லுங்க.",
+      "latency_ms": 24.33,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_task_list_2",
+      "style": "tanglish",
+      "text": "naalai enna tasks irukku",
+      "expected_intent": "task_list",
+      "actual_intent": "task_list",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "நாளைய open tasks:\n1. Submit AI assignment — நாளை 5:00 PM\n\nமுடிந்ததும் \"complete task <பெயர்>\"-னு சொல்லுங்க.",
+      "latency_ms": 23.09,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_task_add_1",
+      "style": "tanglish",
+      "text": "naalai 5 mani AI assignment task add pannu",
+      "expected_intent": "task_add",
+      "actual_intent": "task_add",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "சரி, “AI assignment” task add ஆனது — Tomorrow 5:00 AM.",
+      "latency_ms": 27.28,
+      "actions": [
+        {
+          "type": "task_created",
+          "task": {
+            "id": 4,
+            "title": "AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T05:00",
+            "priority": "normal",
+            "status": "todo",
+            "created_at": "2026-12-16T13:54:24",
+            "completed_at": null
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_task_done_1",
+      "style": "tanglish",
+      "text": "AI assignment task mudinjidhu",
+      "expected_intent": "task_complete",
+      "actual_intent": "task_complete",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Submit AI assignment"
+      ],
+      "content_ok": true,
+      "reply": "✓ “Submit AI assignment” முடிந்தது. Nice work!",
+      "latency_ms": 30.62,
+      "actions": [
+        {
+          "type": "task_updated",
+          "task": {
+            "id": 1,
+            "title": "Submit AI assignment",
+            "notes": "",
+            "due_at": "2026-12-17T17:00",
+            "priority": "normal",
+            "status": "done",
+            "created_at": "2026-12-16T13:54:24",
+            "completed_at": "2026-12-16T13:54:24"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_mem_1",
+      "style": "tanglish",
+      "text": "en peru Karthik",
+      "expected_intent": "memory_update",
+      "actual_intent": "memory_update",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "en",
+      "language_ok": false,
+      "response_lang_ok": false,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": true,
+      "reply": "I'll remember your name is Karthik.",
+      "latency_ms": 26.67,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_mem_q_1",
+      "style": "tanglish",
+      "text": "en peru enna",
+      "expected_intent": "memory_query",
+      "actual_intent": "memory_update",
+      "intent_ok": false,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Karthik"
+      ],
+      "content_ok": false,
+      "reply": "உங்கள் பெயர் enna — நினைவில் வைத்துக்கொள்கிறேன்.",
+      "latency_ms": 32.99,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "enna",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_road_1",
+      "style": "tanglish",
+      "text": "AI Engineer aaganum, roadmap sollu",
+      "expected_intent": "roadmap",
+      "actual_intent": "roadmap",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI Engineer"
+      ],
+      "content_ok": true,
+      "reply": "சரி Karthik. **AI Engineer** ஆக இதோ practical roadmap — இந்த வாரமே ஆரம்பிக்கலாம்.\n\n### AI Engineer ஆகுவதற்கான roadmap (2026)\n\n**Phase 1 — அடிப்படைகள் (Weeks 1–4)**\n- Python, Git and command-line basics; 30 min of problem solving daily.\n- Linear algebra, probability and statistics — enough to read ML papers.\n- Ship a small CLI tool (e.g. expense tracker) to build coding muscle.\n\n**Phase 2 — Data + ML (Weeks 5–10)**\n- NumPy, Pandas, Matplotlib; clean and explore a real dataset end to end.\n- scikit-learn: regression, classification, clustering, cross-validation and metrics.\n- Finish Kaggle Learn + one competition notebook; document what worked.\n\n**Phase 3 — Deep Learning (Weeks 11–16)**\n- PyTorch fundamentals; build a neural net from scratch, then CNN and transformer intuition.\n- Karpathy's “Neural Networks: Zero to Hero” + fast.ai practical deep learning.\n- Train an image classifier and a small text classifier; log experiments.\n\n**Phase 4 — GenAI + LLM Engineering (Weeks 17–22)**\n- Prompting, structured outputs, function calling and evaluation.\n- Embeddings, vector databases, RAG pipelines and agent tool use.\n- Serve a model with FastAPI; add streaming, logging and cost controls.\n\n**Phase 5 — Portfolio Projects (Weeks 23–28)**\n- Project 1: this bilingual VEGA assistant (voice + memory + tools).\n- Project 2: RAG document Q&A over Tamil/English PDFs, deployed publicly.\n- Project 3: fine-tune or evaluate a model; publish a clear report with metrics.\n- Every project: GitHub README, architecture diagram, demo video, live link.\n\n**Phase 6 — வேலைக்குத் தயாராதல் (Weeks 29–32)**\n- Resume + LinkedIn focused on shipped projects and measurable results.\n- Revise ML fundamentals, DSA and system-design basics for interviews.\n- Apply to 5 roles a week, do mock interviews, contribute to one open-source repo.\n\nஒவ்வொரு phase முடிந்ததும் ஒரு project ship பண்ணுங்க. தினமும் 2 மணி நேரம் + weekly demo = சுமார் 6–8 months-ல் job-ready.",
+      "latency_ms": 24.31,
+      "actions": [
+        {
+          "type": "profile_updated",
+          "profile": {
+            "name": "Karthik",
+            "goal": "AI Engineer",
+            "city": "Chennai",
+            "reply_style": "auto"
+          }
+        }
+      ],
+      "sources": [],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_time_1",
+      "style": "tanglish",
+      "text": "ippo time enna",
+      "expected_intent": "time",
+      "actual_intent": "fallback",
+      "intent_ok": false,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 23.81,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_open_1",
+      "style": "tanglish",
+      "text": "VS Code open pannu",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Visual Studio Code"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Visual Studio Code திறக்கிறேன்.",
+      "latency_ms": 22.6,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "vscode",
+          "label": "Visual Studio Code"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_open_2",
+      "style": "tanglish",
+      "text": "Chrome open pannu",
+      "expected_intent": "system_open",
+      "actual_intent": "system_open",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chrome"
+      ],
+      "content_ok": true,
+      "reply": "சரி — Google Chrome திறக்கிறேன்.",
+      "latency_ms": 22.34,
+      "actions": [
+        {
+          "type": "app_opened",
+          "target": "chrome",
+          "label": "Google Chrome"
+        }
+      ],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    },
+    {
+      "id": "tang_weather_1",
+      "style": "tanglish",
+      "text": "Chennai weather epdi irukku",
+      "expected_intent": "weather",
+      "actual_intent": "weather",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "Chennai"
+      ],
+      "content_ok": false,
+      "reply": "சென்னை-ல் இப்போது 31°C, partly cloudy. இன்று high 34°C / low 26°C, evening rain chance 40%. Tomorrow 30% chance, 33°C வரை.",
+      "latency_ms": 21.34,
+      "actions": [],
+      "sources": [
+        {
+          "title": "Open-Meteo forecast for Chennai",
+          "url": "https://open-meteo.com/"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_search_1",
+      "style": "tanglish",
+      "text": "latest AI news sollu",
+      "expected_intent": "search",
+      "actual_intent": "search",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "ta",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [
+        "AI"
+      ],
+      "content_ok": true,
+      "reply": "“latest AI news sollu” பற்றி இணையத்தில் கிடைத்தது:\n\n1. **AI news: a mocked result for evaluation** — Mocked snippet about artificial intelligence developments.\n2. **ChatGPT and Gemini comparison** — Mocked comparison of two assistants.\n\nSources கீழே கொடுத்திருக்கேன். Deeper summary வேணும்னா LLM key set பண்ணுங்க.",
+      "latency_ms": 25.97,
+      "actions": [],
+      "sources": [
+        {
+          "title": "AI news: a mocked result for evaluation",
+          "url": "https://example.com/ai-news"
+        },
+        {
+          "title": "ChatGPT and Gemini comparison",
+          "url": "https://example.com/compare"
+        }
+      ],
+      "demo": false,
+      "used_llm": false
+    },
+    {
+      "id": "tang_fallback_1",
+      "style": "tanglish",
+      "text": "romba tired ah irukku",
+      "expected_intent": "fallback",
+      "actual_intent": "fallback",
+      "intent_ok": true,
+      "expected_lang": "tanglish",
+      "detected_lang": "mixed",
+      "language_ok": true,
+      "response_lang_ok": true,
+      "expect": [],
+      "content_ok": true,
+      "reply": "இதுக்கு offline brain-ல் confident answer இல்லை. `OPENAI_API_KEY` set பண்ணினா full reasoning கிடைக்கும்.\n\nTry: **\"AI Engineer ஆகணும். Give me a roadmap\"**, **\"Chennai weather\"**, or **\"நாளை task add பண்ணு\"**.",
+      "latency_ms": 24.12,
+      "actions": [],
+      "sources": [],
+      "demo": true,
+      "used_llm": false
+    }
+  ]
+}
