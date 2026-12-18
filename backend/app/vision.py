@@ -61,6 +61,50 @@ async def analyze_image(data: bytes, mime: str, question: str, lang: str = "en")
 
     question = question.strip()[:600] or "What's on my screen? Describe the main content."
     data_url = f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
+    if settings.llm_provider == "gemini":
+        system_instruction = (
+            "You are VEGA, a calm, precise visual assistant for a bilingual English–Tamil user. "
+            "Describe only what is actually visible in the screenshot. Do not invent windows, "
+            "text, people or UI elements. If something is unreadable, say so. Transcribe important "
+            "visible text when asked. Mention the app or window name when it is clear. Keep the reply "
+            "under 180 words unless the user asks for detail. " + _language_rule(lang)
+        )
+        payload = {
+            "systemInstruction": {"parts": [{"text": system_instruction}]},
+            "contents": [{
+                "role": "user",
+                "parts": [
+                    {"text": question},
+                    {
+                        "inline_data": {
+                            "mime_type": mime,
+                            "data": base64.b64encode(data).decode("ascii"),
+                        }
+                    },
+                ],
+            }],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 700},
+        }
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{settings.vision_model}:generateContent"
+        )
+        try:
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(
+                    url,
+                    params={"key": settings.gemini_api_key},
+                    json=payload,
+                )
+                response.raise_for_status()
+                body = response.json()
+            parts = body["candidates"][0]["content"]["parts"]
+            text = "".join(str(part.get("text") or "") for part in parts).strip()
+            return text
+        except (httpx.HTTPError, ValueError, KeyError, IndexError) as exc:
+            logger.warning("Gemini vision request failed: %s", exc)
+            raise VisionError("The vision service could not analyse that screenshot. Please try again.") from exc
+
     messages = [
         {
             "role": "system",

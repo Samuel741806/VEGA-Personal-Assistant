@@ -92,7 +92,7 @@ class Settings:
     @property
     def openai_model(self) -> str:
         if self.gemini_api_key and not self.openai_api_key:
-            return env("GEMINI_MODEL", "gemini-2.5-flash")
+            return env("GEMINI_MODEL", "gemini-3.5-flash-lite")
         return env("OPENAI_MODEL", "gpt-4o-mini")
 
     @property

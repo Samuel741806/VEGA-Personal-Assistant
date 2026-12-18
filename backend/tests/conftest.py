@@ -14,6 +14,9 @@ if str(BACKEND_DIR) not in sys.path:
 def database(tmp_path, monkeypatch):
     path = tmp_path / "vega-test.sqlite"
     monkeypatch.setenv("VEGA_DB_PATH", str(path))
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     from app.db import init_db
 
     init_db()
